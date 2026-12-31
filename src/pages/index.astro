@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import portrait from "../assets/portrait.png";
 import { brand } from "../brand";
 import Faq from "../Faq.astro";
+import Topics from "../Topics.astro";
 import { homeFaq, partners } from "../links";
 import Shore from "../Shore.astro";
 import Arrow from "../Arrow.astro";
@@ -82,5 +83,6 @@ import Arrow from "../Arrow.astro";
       </figcaption>
     </figure>
   </section>
+  <Topics />
   <Faq items={homeFaq} />
 </Shell>
