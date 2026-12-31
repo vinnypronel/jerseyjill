@@ -1,0 +1,66 @@
+---
+import Shore from "./Shore.astro";
+import { brand } from "./brand";
+---
+
+<div id="welcome" aria-hidden="true" hidden>
+  <Shore panorama />
+  <span>{brand.name}</span>
+</div>
+<script is:inline>
+  // Run before first paint. Storage or script failures leave the page visible.
+  try {
+    if (!sessionStorage.getItem("jill-welcome")) {
+      sessionStorage.setItem("jill-welcome", "seen");
+      if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.getElementById("welcome").hidden = false;
+      }
+    }
+  } catch {}
+</script>
+
+<style>
+  #welcome {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #welcome:not([hidden]) {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      background: var(--wine);
+      color: var(--paper);
+      visibility: hidden;
+      animation: depart 1.15s ease-in-out;
+    }
+    #welcome :global(.shore) {
+      color: inherit;
+      width: min(75vw, 410px, 105svh);
+    }
+    #welcome :global(path) {
+      stroke-dasharray: 260;
+      animation: draw 520ms ease-out;
+    }
+    #welcome span {
+      font: min(15vw, 82px, 21svh)/1.5 var(--script);
+      padding-inline: 0.25em;
+      animation: sign 500ms 100ms ease-out backwards;
+    }
+    @keyframes draw {
+      from { stroke-dashoffset: 260; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes sign {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0); }
+    }
+    @keyframes depart {
+      0%, 65% { visibility: visible; opacity: 1; }
+      100% { visibility: hidden; opacity: 0; }
+    }
+  }
+</style>

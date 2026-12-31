@@ -4,6 +4,8 @@ import "@fontsource/instrument-serif/latin-italic.css";
 import "@fontsource/dm-sans/latin-400.css";
 import "@fontsource/dm-sans/latin-500.css";
 import "@fontsource/allura/latin.css";
+import signatureFont from "@fontsource/allura/files/allura-latin-400-normal.woff2?url";
+import Intro from "../Intro.astro";
 import "lenis/dist/lenis.css";
 import "../style.css";
 import "../inside.css";
@@ -29,12 +31,14 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <link rel="preload" href={signatureFont} as="font" type="font/woff2" crossorigin />
     <title>{title} | {brand.name}</title>
     <script>
       import "../interactions";
     </script>
   </head>
   <body>
+    <Intro />
     <div id="progress" aria-hidden="true"></div>
     <a class="skip" href="#main">
       Skip to content
