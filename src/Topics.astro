@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import device from "./assets/tera.webp";
+import collagen from "./assets/collagen.webp";
+import bottle from "./assets/bottle.webp";
+import Arrow from "./Arrow.astro";
+---
+
+<section class="topic-links" aria-label="Explore Jill’s guides">
+  <a href="/olylife/">
+    <Image src={device} alt="" class="device-photo" width={750} />
+    <span>
+      OlyLife <em>devices</em>
+    </span>
+    <small>
+      Explore the devices
+      <Arrow />
+    </small>
+  </a>
+  <a href="/lifevantage/">
+    <Image src={collagen} alt="" class="collagen-photo" width={760} />
+    <Image src={bottle} alt="" class="bottle-photo" width={470} />
+    <span>
+      LifeVantage <em>supplements</em>
+    </span>
+    <small>
+      Browse the guide
+      <Arrow />
+    </small>
+  </a>
+</section>

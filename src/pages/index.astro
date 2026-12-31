@@ -1,0 +1,84 @@
+---
+import Shell from "../layouts/Shell.astro";
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.png";
+import { brand } from "../brand";
+import Faq from "../Faq.astro";
+import { homeFaq } from "../links";
+import Shore from "../Shore.astro";
+import Arrow from "../Arrow.astro";
+---
+
+<Shell title="Wellness with Jill Windisch">
+  <section class="hero">
+    <div class="intro">
+      <div class="kicker coastline">
+        <Shore /> A note from New Jersey
+      </div>
+      <h1>
+        Hi, I’m{" "}
+        <em>
+          Jill.
+          <svg viewBox="0 0 180 20" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M1 16Q74 -6 171 6Q183 8 175 11Q89 4 5 19Z"
+            />
+          </svg>
+        </em>
+      </h1>
+      <p>
+        Looking for the PEMF videos or the supplements we talked about? I’ve put
+        both here so you can pick up where we left off.
+      </p>
+      <div class="paths">
+        {[
+          ["OlyLife devices", "Watch the PEMF series", "/olylife/"],
+          [
+            "LifeVantage supplements",
+            "Find my shop & product labels",
+            "/lifevantage/",
+          ],
+        ].map(([title, hint, url], i) => (
+          <a href={url}>
+            <span class="symbol">
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                {i === 0 ? (
+                  <path d="M3 16v4m5-9v14M13 6v24m5-20v16m5-22v28m5-20v12m5-8v4" />
+                ) : (
+                  <path d="M6 31C9 24 17 17 24 13M10 25C4 11 22 11 29 5C30 18 26 29 10 25Z M17 18v-4m0 4 5 1" />
+                )}
+              </svg>
+            </span>
+            <span>
+              {title}
+              <small>{hint}</small>
+            </span>
+            <Arrow />
+          </a>
+        ))}
+      </div>
+      <div class="help">
+        Prefer to talk it over? <a href="/contact/">Book time with me</a>
+      </div>
+    </div>
+    <figure>
+      <Image
+        src={portrait}
+        alt="Illustrative beach portrait for the design preview"
+        widths={[480, 800, 1122]}
+        sizes="(max-width: 760px) 100vw, 49vw"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
+      />
+      <figcaption>
+        {brand.name}{" "}
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 35C-12 5 14 0 18 18C26 -5 55 1 17 37" />
+        </svg>
+      </figcaption>
+    </figure>
+  </section>
+  <Faq items={homeFaq} />
+</Shell>

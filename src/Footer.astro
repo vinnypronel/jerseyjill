@@ -1,0 +1,74 @@
+---
+import { brand } from "./brand";
+import { partners as link } from "./links";
+
+const columns = [
+  [
+    "Meet Jill",
+    [
+      ["About Jill", "/about/"],
+      ["My Journey", "/my-journey/"],
+      ["Ask Jill", "/#talk"],
+      ["Contact Jill", "/contact/"],
+    ],
+  ],
+  [
+    "OlyLife",
+    [
+      ["Device guide", "/olylife/"],
+      ["Watch the videos", link.videos],
+      ["Request an order", link.order],
+      ["Customer stories", link.stories],
+      ["Become an affiliate", link.affiliate],
+    ],
+  ],
+  [
+    "LifeVantage",
+    [
+      ["Supplement guide", "/lifevantage/"],
+      ["Shop all products", link.shop],
+      ["Liquid collagen", link.collagen],
+      ["Protandim®", link.protandim],
+      ["Become a consultant", link.consultant],
+    ],
+  ],
+] as const;
+---
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-intro">
+      <a href="/" class="logo">
+        {brand.name}
+      </a>
+      <p>
+        Have a question about a device or supplement? Let’s talk it through.
+      </p>
+      <div class="footer-contact">
+        <a href={link.book}>Book a call</a>
+        <a href={link.connect}>Send a message</a>
+      </div>
+    </div>
+    {columns.map(([title, items]) => (
+      <div class="footer-group">
+        <h2>{title}</h2>
+        <nav aria-label={title + " links"}>
+          {items.map(([label, url]) => (
+            <a href={url}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    ))}
+  </div>
+  <div class="footer-base">
+    <small>
+      © {new Date().getFullYear()} {brand.business}
+    </small>
+    <span>I may earn a commission on purchases through my partner links.</span>
+    <div>
+      <a href="/privacy/">Privacy</a>
+      <a href="/disclosures/">Disclosures</a>
+      <a href="#main">Back to top</a>
+    </div>
+  </div>
+</footer>

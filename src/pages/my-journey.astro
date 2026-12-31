@@ -1,0 +1,66 @@
+---
+import Shell from "../layouts/Shell.astro";
+import Shore from "../Shore.astro";
+import Topics from "../Topics.astro";
+import Arrow from "../Arrow.astro";
+
+import { partners } from "../links";
+---
+
+<Shell title="My Journey">
+  <section class="journey">
+    <div class="journey-title">
+      <div class="kicker coastline">
+        <Shore />
+        Jill Windisch
+      </div>
+      <h1>
+        My <em>journey</em>
+      </h1>
+      <Shore panorama />
+    </div>
+    <div class="chapters">
+      <section>
+        <h2>The Jersey Glow days.</h2>
+        <p>
+          If you knew me through Jersey Glow, you might remember that my whole
+          website was about one thing. Liquid collagen. It was easy to share a
+          single link when that was the conversation.
+        </p>
+        <a href={partners.collagen}>
+          Find the LifeVantage collagen collection
+          <Arrow />
+        </a>
+      </section>
+      <section>
+        <h2>A different kind of question.</h2>
+        <p>
+          A bottle has a label you can read. A device like the OlyLife Tera-P90+
+          brings up a different set of questions. What does PEMF mean? What
+          comes with the device? Where can I see it?
+        </p>
+        <p>
+          That’s why I gave the devices their own guide, with the videos in
+          order and a way to ask about a specific model.
+        </p>
+        <a href="/olylife/">
+          Explore the device guide
+          <Arrow />
+        </a>
+      </section>
+      <section>
+        <h2>Why I go by Jersey Jill.</h2>
+        <p>
+          My business is called Jill From Jersey LLC, but I like Jersey Jill
+          better. Whether you’re here for a supplement or you’ve just watched
+          the videos, I’d love to hear what brought you here.
+        </p>
+        <a class="button" href="/contact/">
+          Talk with me
+          <Arrow />
+        </a>
+      </section>
+    </div>
+  </section>
+  <Topics />
+</Shell>

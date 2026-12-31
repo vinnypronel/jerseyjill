@@ -1,0 +1,89 @@
+---
+import "@fontsource/instrument-serif/latin.css";
+import "@fontsource/instrument-serif/latin-italic.css";
+import "@fontsource/dm-sans/latin-400.css";
+import "@fontsource/dm-sans/latin-500.css";
+import "@fontsource/allura/latin.css";
+import "lenis/dist/lenis.css";
+import "../style.css";
+import "../inside.css";
+import "../coast.css";
+import Footer from "../Footer.astro";
+import Arrow from "../Arrow.astro";
+import { brand } from "../brand";
+const { title } = Astro.props;
+const nav = [
+  ["Home", "/"],
+  ["About Jill", "/about/"],
+  ["My Journey", "/my-journey/"],
+  ["OlyLife", "/olylife/"],
+  ["LifeVantage", "/lifevantage/"],
+  ["Contact Jill", "/contact/"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title} | {brand.name}</title>
+    <script>
+      import "../interactions";
+    </script>
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <a class="logo" href="/">
+        {brand.name}
+      </a>
+      <button
+        id="toggle"
+        aria-label="Open menu"
+        aria-controls="menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="menu" aria-label="Main" data-lenis-prevent>
+        {nav.map(([label, url], i) => (
+          <a
+            href={url}
+            style={`--i:${i}`}
+            aria-current={Astro.url.pathname === url ? "page" : undefined}
+            class={url === "/contact/" ? "button" : ""}
+          >
+            {label}
+            {url === "/contact/" && <Arrow />}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <div id="failure" role="alert" hidden>
+      That page didn’t load. <a data-native>Try again</a>
+    </div>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <div
+      id="thumb"
+      hidden
+      role="scrollbar"
+      aria-label="Page scroll"
+      aria-controls="main"
+      tabindex="0"
+      aria-orientation="vertical"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    ></div>
+  </body>
+</html>

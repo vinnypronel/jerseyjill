@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+previews/
+docs/references/
+PRD.md
+JILL-*.md
+QUOTE-PREP.md
+.env*
+.dev.vars*

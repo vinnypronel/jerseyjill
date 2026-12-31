@@ -1,0 +1,30 @@
+---
+const { panorama = false } = Astro.props;
+---
+
+<svg
+  class="shore"
+  aria-hidden="true"
+  viewBox={panorama ? "0 0 410 120" : "0 0 80 48"}
+  fill="none"
+  stroke="currentColor"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  stroke-width={panorama ? 1.45 : 2}
+>
+  <g transform={panorama ? "translate(219 24) scale(1.5)" : undefined}>
+    <path d="M22 32a18 18 0 0 1 36 0" />
+    <path d="M40 2v6M28 6l2 4M52 6l-2 4M17 12l5 5m41-5-5 5M9 23l7 2m55-2-7 2" />
+    <path d="M2 33q9-4 19 0t19 0 19 0 19 0M12 39q6-3 14 0t16 0 16 0 10 0M28 45q5 2 12 0t12 0" />
+  </g>
+  {panorama && (
+    <g>
+      <!-- Shoreline, lantern and dunes -->
+      <path d="M3 95q31-5 50-11t55 1q17 3 32 0t34 4l30 8-127 2m-21 0H23m143 6h69m12 0h22m-125 6h47m22 2h89m16-6h27m-6-8h58M170 76h48m-20 6h24m122-6h49m-57 7h24m6 0h41" />
+      <path d="M71 81l8-50h17l7 53m-25-52-4-5h27l-5 5M75 27v-5h25v5m-19 0V15h13v12M78 15l10-7 9 7zm10-7V3m-4 14v8m7-8v8m-4 15v3m0 17v3m-3 18v-9h6v10" />
+      <path d="M76 48h23l1 8H75z" fill="currentColor" />
+      <path d="M106 84V70l13-10 13 10v15m-29-14 16-13 16 13m-19 14V74h6v11m5-20v-6h4v10M62 82q-2-13-9-20m11 19q2-15 5-18M48 85q-2-12-9-16m10 14 4-10M31 89l-8-8m119 4q1-10 6-13m-9 13-3-9M49 93h40m10-1h28" />
+      <path d="M156 34q9 0 14 6 2-7 11-10m-3 21q5 0 9 4 2-5 7-6m147-24q8-1 12 4 2-6 10-7" />
+    </g>
+  )}
+</svg>

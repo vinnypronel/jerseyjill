@@ -1,0 +1,161 @@
+.directory,
+.personal,
+.join,
+.topic-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+}
+.letter,
+.directory-list {
+  padding: clamp(44px, 6vw, 100px) 13%;
+  align-self: center;
+}
+.letter h1 {
+  font-size: clamp(60px, 7.4vw, 126px);
+  margin: 0.28em 0;
+}
+.directory em {
+  display: block;
+}
+.directory-list {
+  background: var(--ivory);
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+.directory-list > .kicker {
+  margin-bottom: 32px;
+}
+.directory-list a,
+.choices a {
+  display: flex;
+  text-decoration: none;
+  border-top: var(--rule);
+  align-items: baseline;
+  gap: 1.5vw;
+  padding-block: 24px;
+}
+.directory-list a:last-child,
+.choices a:last-child {
+  border-bottom: var(--rule);
+}
+.directory-list a span {
+  flex: none;
+  white-space: nowrap;
+  color: var(--wine);
+  font: italic 26px var(--serif);
+}
+.directory-list strong,
+.choices strong,
+.topic-links a {
+  font: clamp(27px, 2.5vw, 48px)/1.1 var(--serif);
+}
+.directory-list a:hover,
+.choices a:hover,
+footer small a:hover {
+  color: var(--wine);
+  text-decoration: underline;
+}
+.directory-list p,
+.choices span {
+  font-size: clamp(16px, 1.16vw, 22px);
+  margin: 8px 0 0;
+  line-height: 1.5;
+  color: #50483f;
+}
+.letter .button,
+.join .button {
+  width: fit-content;
+  margin-top: 28px;
+  text-align: center;
+}
+.letter .caption {
+  font-size: 15px;
+  max-width: 48ch;
+}
+.choices a {
+  flex-direction: column;
+  gap: 0;
+  padding: 16px 0;
+}
+.choices strong {
+  color: var(--wine);
+}
+.feature,
+.join {
+  padding: 6% 7%;
+}
+.feature {
+  background: var(--wine);
+  color: white;
+}
+.feature .kicker,
+.feature p {
+  color: var(--paper);
+}
+.feature .kicker:before {
+  background: currentColor;
+}
+.feature p {
+  max-width: 64ch;
+}
+.feature a:focus-visible,
+footer small a:focus-visible {
+  outline-color: white;
+}
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  margin-top: 30px;
+}
+.join {
+  align-items: center;
+  gap: 5%;
+}
+footer small {
+  line-height: 2;
+}
+footer small a {
+  text-decoration: underline;
+}
+footer small a:hover {
+  color: white;
+}
+@media (max-width: 900px) {
+  .directory,
+  .join {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .directory-list,
+  .letter,
+  .feature,
+  .join {
+    padding: 44px 7%;
+  }
+  .directory-list a {
+    gap: 18px;
+  }
+  .directory em {
+    display: inline;
+  }
+}
+@media (max-width: 760px) {
+  .personal,
+  .topic-links {
+    grid-template-columns: 1fr;
+  }
+  .letter h1 {
+    font-size: clamp(48px, 14vw, 80px);
+  }
+  .directory-list a {
+    gap: 12px;
+  }
+  .directory-list a span {
+    font-size: 20px;
+  }
+
+}

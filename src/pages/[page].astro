@@ -1,0 +1,342 @@
+---
+import Topics from "../Topics.astro";
+import deviceImage from "../assets/tera.webp";
+import collagenImage from "../assets/collagen.webp";
+import Shell from "../layouts/Shell.astro";
+import Arrow from "../Arrow.astro";
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.png";
+import Shore from "../Shore.astro";
+import Faq from "../Faq.astro";
+import { partners as link } from "../links";
+export function getStaticPaths() {
+  return Object.entries({
+    about: "About Jill",
+    contact: "Contact Jill",
+    olylife: "OlyLife devices",
+    lifevantage: "LifeVantage supplements",
+    privacy: "Privacy",
+    disclosures: "Disclosures",
+  }).map(([page, title]) => ({ params: { page }, props: { title } }));
+}
+const { page } = Astro.params;
+const { title } = Astro.props;
+const device = page === "olylife";
+const guides = device
+  ? [
+      [
+        "Meet the community",
+        "The first video introduces The Frequency Awakening and its affiliate community.",
+        link.frequency + "#video-01",
+      ],
+      [
+        "See the technology",
+        "Get an overview of the devices before comparing individual models.",
+        link.frequency + "#video-02",
+      ],
+      [
+        "Explore PEMF",
+        "See how pulsed electromagnetic field technology developed over time.",
+        link.frequency + "#video-03",
+      ],
+    ]
+  : [
+      [
+        "Collagen",
+        "Looking for liquid collagen? Compare the serving sizes and ingredients in this collection.",
+        link.collagen,
+      ],
+      [
+        "Protandim®",
+        "Compare individual formulas. Check the full product name, including Nrf2, before choosing.",
+        link.protandim,
+      ],
+      [
+        "All products",
+        "Browse by category and open a product for its label, package options and pricing.",
+        link.shop,
+      ],
+    ];
+const questions = device
+  ? [
+      [
+        "pemf",
+        "What does PEMF mean?",
+        "PEMF stands for pulsed electromagnetic field. OlyLife lists it as one of the technologies used in the Tera-P90+.",
+        link.p90,
+        "See the device specifications",
+      ],
+      [
+        "order",
+        "Does an order request charge me?",
+        "The form starts a conversation about the products you selected. The team follows up to walk you through placing an order.",
+        link.order,
+        "Request an order",
+      ],
+      [
+        "stories",
+        "Where can I hear from other people?",
+        "The Frequency Awakening hosts personal accounts from the community. Individual experiences vary.",
+        link.stories,
+        "Read their stories",
+      ],
+    ]
+  : [
+      [
+        "labels",
+        "Where are ingredients listed?",
+        "Open the item in the shop and look for its product label. Check the serving size and ingredient list for that formula.",
+        link.shop,
+        "Find a product",
+      ],
+      [
+        "referral",
+        "How can I check my referral?",
+        "Look for “Referred by Jill Windisch” in the store header. If you see a different name, get in touch before placing your order.",
+        "/contact/",
+        "Ask Jill",
+      ],
+      [
+        "orders",
+        "Where do I manage an existing order?",
+        "Sign in to your LifeVantage account through the shop. For order help, choose Support in the store menu.",
+        link.store,
+        "Go to LifeVantage",
+      ],
+    ];
+---
+
+<Shell title={title}>
+  {(page === "about" || page === "contact") && (
+    <>
+      <section class="personal">
+        <div class="letter">
+          <div class="kicker coastline">
+            <Shore />
+            Jill Windisch
+          </div>
+          {page === "about" ? (
+            <>
+              <h1>
+                Why <em>Jersey Jill?</em>
+              </h1>
+              <p>
+                Jersey Jill is the name I like to go by. When you see Jill
+                Windisch on a shop page or meeting invitation, that’s me, too.
+              </p>
+              <p>
+                I put this site together so we can pick up a conversation
+                wherever we left off. If we talked about a device, I can point
+                you to the video that explains it. If it was a supplement, I can
+                help you find the exact label.
+              </p>
+              <p>
+                And if you only remember part of a name, send me what you
+                remember. We can work it out together.
+              </p>
+              <div class="about-actions">
+                <a class="button" href="/contact/">
+                  Get in touch
+                  <Arrow />
+                </a>
+                <a href="/my-journey/">
+                  Read my journey
+                  <Arrow />
+                </a>
+              </div>
+            </>
+          ) : (
+            <>
+              <h1>
+                Let’s <em>talk.</em>
+              </h1>
+              <p>
+                Tell me which product caught your eye, or bring your questions
+                to a 30-minute call.
+              </p>
+              <div class="choices">
+                <a href={link.book}>
+                  <strong>
+                    Book a call
+                    <Arrow />
+                  </strong>
+                  <span>Pick a date and time in your time zone.</span>
+                </a>
+                <a href={link.connect}>
+                  <strong>
+                    Send a message
+                    <Arrow />
+                  </strong>
+                  <span>Use the message form below my calendar.</span>
+                </a>
+                <a href={link.connect}>
+                  <strong>
+                    Save my contact
+                    <Arrow />
+                  </strong>
+                  <span>Choose “Save My Contact” under Jill Windisch.</span>
+                </a>
+              </div>
+              <p class="caption">
+                These links open my profile on The Frequency Awakening. My email
+                is also listed under “Reach Me Directly” there.
+              </p>
+            </>
+          )}
+        </div>
+        <figure>
+          <Image
+            src={portrait}
+            width={800}
+            format="webp"
+            loading="eager"
+            alt="Illustrative beach portrait for the design preview"
+          />
+          <figcaption>Jersey Jill</figcaption>
+        </figure>
+      </section>
+      <Topics />
+    </>
+  )}
+  {(device || page === "lifevantage") && (
+    <>
+      <section class="directory">
+        <div class="letter">
+          <div class="kicker coastline">
+            <Shore />
+            {device ? "The Frequency Awakening" : "Jill’s shop"}
+          </div>
+          <h1>
+            {device ? "OlyLife" : "LifeVantage"}{" "}
+            <em>{device ? "devices" : "supplements"}</em>
+          </h1>
+          <p>
+            {device
+              ? "Start with three short videos or go straight to the device lineup. I’ve included a separate order request for when you’ve made your choice."
+              : "If I sent you here for collagen or Protandim®, choose the collection below. Look for “Referred by Jill Windisch” when you reach the store."}
+          </p>
+          <a class="button" href={device ? link.devices : link.shop}>
+            {device ? "Browse OlyLife devices" : "Shop LifeVantage"}
+            <Arrow />
+          </a>
+          <p class="caption">
+            I may earn a commission if you purchase through my links.
+          </p>
+        </div>
+        <div class="directory-list">
+          <div class="kicker">
+            {device ? "Watch in order" : "Browse my shop"}
+          </div>
+          {guides.map(([name, description, href], i) => (
+            <a href={href}>
+              <span>0{i + 1}</span>
+              <div>
+                <strong>{name}</strong>
+                <p>{description}</p>
+              </div>
+              <Arrow />
+            </a>
+          ))}
+        </div>
+      </section>
+      <section class="feature">
+        <div>
+          <div class="kicker">
+            {device ? "Device spotlight" : "Before you order"}
+          </div>
+          <h2>
+            {device ? "Tera-P90 or Tera-P90+?" : "Check the label with me."}
+          </h2>
+          <p>
+            {device
+              ? "These are separate models in the OlyLife catalog. The Tera-P90+ combines PEMF and terahertz technology. Compare the model names and included equipment, then select the matching model on your request."
+              : "Two bottles in the same product line can have different ingredients. Open the exact formula and check the serving size and number of servings per container. If you can’t find the label, send me the product name."}
+          </p>
+          <div class="inline-links">
+            <a href={device ? link.p90 : link.protandim}>
+              {device ? "See Tera-P90+ details" : "Compare Protandim® formulas"}
+              <Arrow />
+            </a>
+            <a href={device ? link.order : "/contact/"}>
+              {device ? "Request an order" : "Contact Jill"}
+              <Arrow />
+            </a>
+          </div>
+        </div>
+        <a class="spotlight" href={device ? link.p90 : link.collagen}>
+          <Image
+            src={device ? deviceImage : collagenImage}
+            alt={
+              device
+                ? "View the OlyLife Tera-P90+"
+                : "View LifeVantage liquid collagen"
+            }
+            width={620}
+          />
+        </a>
+      </section>
+      <Faq items={questions} />
+      <section class="join">
+        <div>
+          <div class="kicker">{device ? "OlyLife" : "LifeVantage"}</div>
+          <h2>
+            Interested in <em>joining?</em>
+          </h2>
+        </div>
+        <div>
+          <p>
+            {device
+              ? "Read about the affiliate program on The Frequency Awakening."
+              : "Explore what it means to be a LifeVantage consultant."}{" "}
+            You can also <a href="/contact/">talk it through with me</a>.
+          </p>
+          <a class="button" href={device ? link.affiliate : link.consultant}>
+            {device
+              ? "Explore the affiliate program"
+              : "Explore the consultant program"}
+            <Arrow />
+          </a>
+        </div>
+      </section>
+    </>
+  )}
+  {page === "privacy" && (
+    <article>
+      <h1>Privacy</h1>
+      <p>
+        This site has no visitor accounts, advertising pixels or traffic
+        analytics. Hosting providers may process technical request information
+        such as your IP address to deliver pages.
+      </p>
+      <p>
+        Booking and messaging take place on The Frequency Awakening. Shopping
+        takes place on partner websites. Review the destination’s privacy notice
+        before submitting information. Please keep private health details out of
+        messages.
+      </p>
+      <a href="/contact/">
+        Contact Jill
+        <Arrow />
+      </a>
+    </article>
+  )}
+  {page === "disclosures" && (
+    <article>
+      <h1>Disclosures</h1>
+      <p>
+        Jill From Jersey LLC shares links to OlyLife and LifeVantage. I may earn
+        a commission when you order through my links.
+      </p>
+      <p>
+        Partner sites handle orders, payment and fulfillment. Check their latest
+        product information, instructions and terms before ordering. This site
+        provides general information only. For personal medical questions, speak
+        with a qualified healthcare professional.
+      </p>
+      <a href="/contact/">
+        Contact Jill
+        <Arrow />
+      </a>
+    </article>
+  )}
+</Shell>
