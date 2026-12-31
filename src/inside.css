@@ -8,11 +8,11 @@
 }
 .letter,
 .directory-list {
-  padding: clamp(44px, 6vw, 100px) 13%;
+  padding: clamp(36px, 4vw, 72px) 10%;
   align-self: center;
 }
 .letter h1 {
-  font-size: clamp(60px, 7.4vw, 126px);
+  font-size: clamp(56px, 6.2vw, 100px);
   margin: 0.28em 0;
 }
 .directory em {
@@ -85,7 +85,7 @@ footer small a:hover {
 }
 .feature,
 .join {
-  padding: 6% 7%;
+  padding: 4% 5%;
 }
 .feature {
   background: var(--wine);

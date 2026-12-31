@@ -15,6 +15,11 @@ try {
     /Jill From Jersey LLC/,
   );
   for (const [width, height, name] of [
+    [1536, 695],
+    [1920, 869],
+    [1366, 625],
+    [1280, 600],
+    [1024, 600],
     [1440, 900, "desktop"],
     [390, 844, "mobile"],
     [320, 600],
@@ -25,6 +30,11 @@ try {
   ]) {
     await p.setViewportSize({ width, height });
     await p.evaluate(() => document.fonts.ready);
+    if (width >= 901) {
+      const bottom = await p.locator(".hero").evaluate((el) => el.getBoundingClientRect().bottom);
+      assert(bottom <= height + 1, `Hero ends at ${bottom}px on ${width}×${height}`);
+      if (width === 1536) await p.screenshot({ path: "previews/laptop.png" });
+    }
     if (name)
       await p.screenshot({ path: "previews/" + name + ".png", fullPage: true });
     assert(
