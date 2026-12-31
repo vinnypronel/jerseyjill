@@ -1,0 +1,74 @@
+---
+import Arrow from "./Arrow.astro";
+import { Image } from "astro:assets";
+import device from "./assets/tera.webp";
+import { partners } from "./links";
+const products = [
+  [
+    "p90",
+    "Tera-P90",
+    "The base model combines electromagnetic and terahertz technology. If you’re comparing the two P90s, start here and check which accessories you’d use.",
+  ],
+  [
+    "p90-plus",
+    "Tera-P90+",
+    "The Plus pairs the main unit with handheld beauty and massage tools. Look for the plus sign on the order form if you want the set.",
+  ],
+  [
+    "shaken",
+    "Shaken Massager",
+    "This dedicated massager combines pulsed electromagnetic fields and ultrasound. The product page walks through each technology separately.",
+  ],
+  [
+    "vitality",
+    "Vitality Wand",
+    "A wand for working on one area at a time. OlyLife lists both terahertz and pulsed electromagnetic field technology for this model.",
+  ],
+  [
+    "frost-gel",
+    "Frost Gels",
+    "The conductive gels are for contact with the P90+ hand attachments. The set also includes body gels, so check the label for which one to use.",
+  ],
+  [
+    "skyline",
+    "Skyline SL-6",
+    "A menstrual care variety pack with regular, overnight and extra-long pads, plus panty liners. See the pack details for the full assortment.",
+  ],
+];
+---
+
+<section id="products" class="catalog" aria-labelledby="catalog-title">
+  <div class="feature">
+    <div>
+      <h2 id="catalog-title">The OlyLife collection</h2>
+      <p>Comparing the P90 and P90+? The Plus includes handheld tools.
+        Choose a product below for current pricing and the full list of what’s included.</p>
+      <a href={partners.devices}>Browse Jill’s partner catalog <Arrow /></a>
+    </div>
+    <a class="spotlight" href={partners.p90}>
+      <Image src={device} width={620} alt="View the OlyLife Tera-P90+ and attachments" />
+    </a>
+  </div>
+  <div class="product-list">
+    {products.map(([slug, name, description]) => (
+      <section id={slug}>
+        <h3>{name}</h3>
+        <p>{description}</p>
+        <a
+          href={partners.devices + "/" + slug}
+          aria-label={"View details for " + name}
+        >
+          View details <Arrow />
+        </a>
+      </section>
+    ))}
+  </div>
+  <div class="about-actions">
+    <a class="button" href={partners.order}>
+      Request an order <Arrow />
+    </a>
+    <a href={partners.connect}>
+      Ask Jill about a product <Arrow />
+    </a>
+  </div>
+</section>

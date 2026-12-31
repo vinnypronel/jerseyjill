@@ -51,6 +51,7 @@ try {
   for (const route of [
     "about",
     "my-journey",
+    "join-my-team",
     "contact",
     "olylife",
     "lifevantage",

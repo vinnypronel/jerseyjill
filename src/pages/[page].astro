@@ -1,6 +1,6 @@
 ---
 import Topics from "../Topics.astro";
-import deviceImage from "../assets/tera.webp";
+import Products from "../Products.astro";
 import collagenImage from "../assets/collagen.webp";
 import Shell from "../layouts/Shell.astro";
 import Arrow from "../Arrow.astro";
@@ -22,6 +22,11 @@ export function getStaticPaths() {
 const { page } = Astro.params;
 const { title } = Astro.props;
 const device = page === "olylife";
+const videoIds = [
+  "533222d8-c65a-4974-9f6a-5364c49c22cd",
+  "a72d08fe-b656-4541-b106-3c8c7950639f",
+  "59f594bf-71ab-4f57-9dfe-032d4936045f",
+];
 const guides = device
   ? [
       [
@@ -167,7 +172,10 @@ const questions = device
                     Send a message
                     <Arrow />
                   </strong>
-                  <span>Use the form below my calendar. You can also save my contact details there.</span>
+                  <span>
+                    Use the form below my calendar. You can also save my contact
+                    details there.
+                  </span>
                 </a>
               </div>
               <p class="caption">
@@ -206,10 +214,10 @@ const questions = device
           </h1>
           <p>
             {device
-              ? "Start with three short videos or go straight to the device lineup. I’ve included a separate order request for when you’ve made your choice."
+              ? "Watch the three introductions in order or skip to the collection to compare devices and accessories."
               : "Choose a collection to compare formulas and prices. Look for “Referred by Jill Windisch” when you reach the store."}
           </p>
-          <a class="button" href={device ? link.devices : link.shop}>
+          <a class="button" href={device ? "#products" : link.shop}>
             {device ? "Browse OlyLife devices" : "Shop LifeVantage"}
             <Arrow />
           </a>
@@ -217,58 +225,95 @@ const questions = device
             I may earn a commission if you purchase through my links.
           </p>
         </div>
-        <div class="directory-list">
+        <div class="directory-list" id={device ? "videos" : undefined}>
           <div class="kicker">
             {device ? "Watch in order" : "Find a supplement"}
           </div>
           {guides.map(([name, description, href], i) => (
-            <a href={href}>
+            <a href={href} data-video={device ? videoIds[i] : undefined}>
               {device && <span>0{i + 1}</span>}
               <div>
                 <strong>{name}</strong>
                 <p>{description}</p>
               </div>
-              <Arrow />
+              {device ? (
+                <svg
+                  class="play-mark"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 32 32"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="16"
+                    cy="16"
+                    r="15"
+                    fill="none"
+                    stroke="currentColor"
+                  />
+                  <path fill="currentColor" d="M13 10l9 6-9 6z" />
+                </svg>
+              ) : (
+                <Arrow />
+              )}
             </a>
           ))}
+          {device && (
+            <p class="caption">
+              Press play to load the video from MediaDelivery.{" "}
+              <a class="originals" href={link.videos}>
+                Watch on Jill’s partner site
+              </a>
+            </p>
+          )}
         </div>
       </section>
-      <section class="feature">
-        <div>
-          <div class="kicker">
-            {device ? "Device spotlight" : "Before you order"}
+      {device ? (
+        <>
+          <dialog id="player" aria-labelledby="film-title" data-lenis-prevent>
+            <div class="film-heading">
+              <h2 id="film-title"></h2>
+              <form method="dialog">
+                <button autofocus>Close ×</button>
+              </form>
+            </div>
+            <div class="screen"></div>
+            <div class="film-links">
+              <a href={link.videos}>Open original</a>
+              <button type="button">Next video</button>
+            </div>
+          </dialog>
+          <Products />
+        </>
+      ) : (
+        <section class="feature">
+          <div>
+            <div class="kicker">Before you order</div>
+            <h2>Check the label with me.</h2>
+            <p>
+              Two bottles in the same product line can have different
+              ingredients. Open the exact formula and check the serving size and
+              number of servings per container. If you can’t find the label,
+              send me the product name.
+            </p>
+            <div class="inline-links">
+              <a href={link.protandim}>
+                Compare Protandim® formulas <Arrow />
+              </a>
+              <a href="/contact/">
+                Contact Jill <Arrow />
+              </a>
+            </div>
           </div>
-          <h2>
-            {device ? "Tera-P90 or Tera-P90+?" : "Check the label with me."}
-          </h2>
-          <p>
-            {device
-              ? "These are separate models in the OlyLife catalog. The Tera-P90+ combines PEMF and terahertz technology. Compare the model names and included equipment, then select the matching model on your request."
-              : "Two bottles in the same product line can have different ingredients. Open the exact formula and check the serving size and number of servings per container. If you can’t find the label, send me the product name."}
-          </p>
-          <div class="inline-links">
-            <a href={device ? link.p90 : link.protandim}>
-              {device ? "See Tera-P90+ details" : "Compare Protandim® formulas"}
-              <Arrow />
-            </a>
-            <a href={device ? link.order : "/contact/"}>
-              {device ? "Request an order" : "Contact Jill"}
-              <Arrow />
-            </a>
-          </div>
-        </div>
-        <a class="spotlight" href={device ? link.p90 : link.collagen}>
-          <Image
-            src={device ? deviceImage : collagenImage}
-            alt={
-              device
-                ? "View the OlyLife Tera-P90+"
-                : "View LifeVantage liquid collagen"
-            }
-            width={620}
-          />
-        </a>
-      </section>
+          <a class="spotlight" href={link.collagen}>
+            <Image
+              src={collagenImage}
+              alt="View LifeVantage liquid collagen"
+              width={620}
+            />
+          </a>
+        </section>
+      )}
       <Faq items={questions} />
       <section class="join">
         <div>
@@ -284,10 +329,8 @@ const questions = device
               : "Explore what it means to be a LifeVantage consultant."}{" "}
             You can also <a href="/contact/">talk it through with me</a>.
           </p>
-          <a class="button" href={device ? link.affiliate : link.consultant}>
-            {device
-              ? "Explore the affiliate program"
-              : "Explore the consultant program"}
+          <a class="button" href="/join-my-team/">
+            Join my team
             <Arrow />
           </a>
         </div>
@@ -303,10 +346,11 @@ const questions = device
         such as your IP address to deliver pages.
       </p>
       <p>
-        Booking and messaging take place on The Frequency Awakening. Shopping
-        takes place on partner websites. Review the destination’s privacy notice
-        before submitting information. Please keep private health details out of
-        messages.
+        When you select a video, MediaDelivery loads the player and receives
+        your IP address and browser information. Booking and messaging take
+        place on The Frequency Awakening. Shopping takes place on partner
+        websites. Review the destination’s privacy notice before submitting
+        information. Please keep private health details out of messages.
       </p>
       <a href="/contact/">
         Contact Jill

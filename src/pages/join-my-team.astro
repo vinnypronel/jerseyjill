@@ -1,0 +1,75 @@
+---
+import Shell from "../layouts/Shell.astro";
+import Shore from "../Shore.astro";
+import Arrow from "../Arrow.astro";
+import { partners } from "../links";
+const topics = [
+  ["The affiliate role", "What would I do as an OlyLife affiliate?"],
+  ["Building a team", "How does the Power of Two approach work?"],
+  [
+    "The compensation plan",
+    "What counts toward commissions, and what are the requirements?",
+  ],
+];
+---
+
+<Shell title="Join My Team">
+  <section class="directory">
+    <div class="letter">
+      <div class="kicker coastline">
+        <Shore />
+        Jill Windisch
+      </div>
+      <h1>
+        Join my <em>team</em>
+      </h1>
+      <p>
+        If you’re thinking about sharing OlyLife devices or LifeVantage
+        supplements, let’s talk about what you’d like to do and how much time
+        you have.
+      </p>
+      <a class="button" href={partners.book}>
+        Book a call with Jill <Arrow />
+      </a>
+      <p class="caption">
+        Bring your questions about costs, time and commissions. Earnings vary
+        and aren’t guaranteed.
+      </p>
+    </div>
+    <div class="directory-list">
+      <div class="kicker">OlyLife affiliate videos</div>
+      {topics.map(([title, question], i) => (
+        <a href={partners.affiliate + "#video-0" + (i + 1)}>
+          <span>0{i + 1}</span>
+          <div>
+            <strong>{title}</strong>
+            <p>{question}</p>
+          </div>
+          <Arrow />
+        </a>
+      ))}
+      <p class="caption">These videos open on The Frequency Awakening.</p>
+    </div>
+  </section>
+  <section class="join">
+    <div>
+      <div class="kicker">LifeVantage</div>
+      <h2>Becoming a consultant</h2>
+    </div>
+    <div>
+      <p>
+        Interested in the supplements? Read through the consultant program, then
+        send me your questions about getting started or helping customers choose
+        products.
+      </p>
+      <div class="about-actions">
+        <a class="button" href={partners.consultant}>
+          Explore LifeVantage <Arrow />
+        </a>
+        <a href={partners.connect}>
+          Message Jill <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
+</Shell>

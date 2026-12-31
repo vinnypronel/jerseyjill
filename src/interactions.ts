@@ -1,3 +1,4 @@
+import "./videos";
 import { revealAnswer } from "./accordion";
 import Lenis from "lenis";
 const root = document.documentElement;

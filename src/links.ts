@@ -27,8 +27,8 @@ export const homeFaq = [
   [
     "videos",
     "Where do I start with the OlyLife videos?",
-    "Watch the three introductions in order on The Frequency Awakening. The third video covers PEMF.",
-    partners.videos,
+    "Watch the three introductions in order on my OlyLife page. The third video covers PEMF.",
+    "/olylife/#videos",
     "Go to video 01",
   ],
   [
