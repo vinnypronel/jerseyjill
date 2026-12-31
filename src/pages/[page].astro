@@ -167,14 +167,7 @@ const questions = device
                     Send a message
                     <Arrow />
                   </strong>
-                  <span>Use the message form below my calendar.</span>
-                </a>
-                <a href={link.connect}>
-                  <strong>
-                    Save my contact
-                    <Arrow />
-                  </strong>
-                  <span>Choose “Save My Contact” under Jill Windisch.</span>
+                  <span>Use the form below my calendar. You can also save my contact details there.</span>
                 </a>
               </div>
               <p class="caption">
@@ -192,6 +185,7 @@ const questions = device
             loading="eager"
             alt="Illustrative beach portrait for the design preview"
           />
+          <span class="photo-note">Sample photo</span>
           <figcaption>Jersey Jill</figcaption>
         </figure>
       </section>
@@ -204,7 +198,7 @@ const questions = device
         <div class="letter">
           <div class="kicker coastline">
             <Shore />
-            {device ? "The Frequency Awakening" : "Jill’s shop"}
+            {device ? "The Frequency Awakening" : "Jill Windisch"}
           </div>
           <h1>
             {device ? "OlyLife" : "LifeVantage"}{" "}
@@ -213,7 +207,7 @@ const questions = device
           <p>
             {device
               ? "Start with three short videos or go straight to the device lineup. I’ve included a separate order request for when you’ve made your choice."
-              : "If I sent you here for collagen or Protandim®, choose the collection below. Look for “Referred by Jill Windisch” when you reach the store."}
+              : "Choose a collection to compare formulas and prices. Look for “Referred by Jill Windisch” when you reach the store."}
           </p>
           <a class="button" href={device ? link.devices : link.shop}>
             {device ? "Browse OlyLife devices" : "Shop LifeVantage"}
@@ -225,11 +219,11 @@ const questions = device
         </div>
         <div class="directory-list">
           <div class="kicker">
-            {device ? "Watch in order" : "Browse my shop"}
+            {device ? "Watch in order" : "Find a supplement"}
           </div>
           {guides.map(([name, description, href], i) => (
             <a href={href}>
-              <span>0{i + 1}</span>
+              {device && <span>0{i + 1}</span>}
               <div>
                 <strong>{name}</strong>
                 <p>{description}</p>

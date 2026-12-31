@@ -288,6 +288,9 @@ figcaption svg {
   color: var(--wine);
 }
 .help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
   font-size: clamp(15px, 1.1vw, 17px);
 }
 .help a,
@@ -298,7 +301,18 @@ p a,
   font-weight: 500;
 }
 .help a {
-  margin-left: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.photo-note {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
 }
 figure {
   position: relative;

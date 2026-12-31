@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 import portrait from "../assets/portrait.png";
 import { brand } from "../brand";
 import Faq from "../Faq.astro";
-import { homeFaq } from "../links";
+import { homeFaq, partners } from "../links";
 import Shore from "../Shore.astro";
 import Arrow from "../Arrow.astro";
 ---
@@ -28,15 +28,15 @@ import Arrow from "../Arrow.astro";
         </em>
       </h1>
       <p>
-        Looking for the PEMF videos or the supplements we talked about? I’ve put
-        both here so you can pick up where we left off.
+        Looking for the device videos or a supplement we talked about?
+        If the name escapes you, tell me what you’re looking for.
       </p>
       <div class="paths">
         {[
-          ["OlyLife devices", "Watch the PEMF series", "/olylife/"],
+          ["OlyLife devices", "Watch the PEMF videos", "/olylife/"],
           [
             "LifeVantage supplements",
-            "Find my shop & product labels",
+            "Find my shop and product labels",
             "/lifevantage/",
           ],
         ].map(([title, hint, url], i) => (
@@ -59,7 +59,8 @@ import Arrow from "../Arrow.astro";
         ))}
       </div>
       <div class="help">
-        Prefer to talk it over? <a href="/contact/">Book time with me</a>
+        <a href={partners.book}>Book a call</a>
+        <a href={partners.connect}>Send a message</a>
       </div>
     </div>
     <figure>
@@ -72,6 +73,7 @@ import Arrow from "../Arrow.astro";
         fetchpriority="high"
         format="webp"
       />
+      <span class="photo-note">Sample photo</span>
       <figcaption>
         {brand.name}{" "}
         <svg viewBox="0 0 40 40" aria-hidden="true">
