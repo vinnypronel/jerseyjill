@@ -1,4 +1,5 @@
 ---
+import VideoSeries from "../VideoSeries.astro";
 import Topics from "../Topics.astro";
 import Products from "../Products.astro";
 import protandim from "../assets/protandim.webp";
@@ -24,46 +25,19 @@ export function getStaticPaths() {
 const { page } = Astro.params;
 const { title } = Astro.props;
 const device = page === "olylife";
-const films = [
-  { id: "533222d8-c65a-4974-9f6a-5364c49c22cd", poster: "50693813" },
-  { id: "a72d08fe-b656-4541-b106-3c8c7950639f", poster: "198030f1" },
-  { id: "59f594bf-71ab-4f57-9dfe-032d4936045f", poster: "bf8145eb" },
+const guides = [
+  [
+    "Collagen",
+    "Compare liquid collagen ingredients and serving sizes.",
+    link.collagen,
+  ],
+  ["Protandim®", "Compare Nrf2 and other Protandim® formulas.", link.protandim],
+  [
+    "All products",
+    "Browse the full shop for labels, options and pricing.",
+    link.shop,
+  ],
 ];
-const guides = device
-  ? [
-      [
-        "Meet the community",
-        "Meet the people behind The Frequency Awakening.",
-        link.frequency + "#video-01",
-      ],
-      [
-        "See the technology",
-        "See how the OlyLife devices work.",
-        link.frequency + "#video-02",
-      ],
-      [
-        "Explore PEMF",
-        "Trace the history of pulsed electromagnetic fields.",
-        link.frequency + "#video-03",
-      ],
-    ]
-  : [
-      [
-        "Collagen",
-        "Compare liquid collagen ingredients and serving sizes.",
-        link.collagen,
-      ],
-      [
-        "Protandim®",
-        "Compare Nrf2 and other Protandim® formulas.",
-        link.protandim,
-      ],
-      [
-        "All products",
-        "Browse the full shop for labels, options and pricing.",
-        link.shop,
-      ],
-    ];
 const questions = device
   ? [
       [
@@ -227,34 +201,16 @@ const questions = device
             I may earn a commission if you purchase through my links.
           </p>
         </div>
-        <div class="directory-list" id={device ? "videos" : "supplements"}>
-          {guides.map(([name, description, href], i) => (
-            <a href={href} data-video={device ? films[i].id : undefined}>
-              {device && <span>0{i + 1}</span>}
-              <div>
-                <strong>{name}</strong>
-                <p>{description}</p>
-              </div>
-              {device ? (
-                <div class="film-preview" aria-hidden="true">
-                  <img
-                    src={
-                      "https://vz-291a2806-eae.b-cdn.net/" +
-                      films[i].id +
-                      "/thumbnail_" +
-                      films[i].poster +
-                      ".jpg"
-                    }
-                    alt=""
-                    width="320"
-                    height="180"
-                    referrerpolicy="strict-origin"
-                  />
-                  <svg class="play-mark" viewBox="0 0 32 32">
-                    <path fill="currentColor" d="M12 8l12 8-12 8z" />
-                  </svg>
+        {device ? (
+          <VideoSeries />
+        ) : (
+          <div class="directory-list" id="supplements">
+            {guides.map(([name, description, href], i) => (
+              <a href={href}>
+                <div>
+                  <strong>{name}</strong>
+                  <p>{description}</p>
                 </div>
-              ) : (
                 <div class="supplement-photo" aria-hidden="true">
                   {i === 0 && <Image src={collagenImage} width={420} alt="" />}
                   {i === 1 && <Image src={protandim} width={220} alt="" />}
@@ -266,36 +222,13 @@ const questions = device
                     </>
                   )}
                 </div>
-              )}
-            </a>
-          ))}
-          {device && (
-            <p class="caption">
-              Press play to load the video from MediaDelivery.{" "}
-              <a class="originals" href={link.videos}>
-                Watch on Jill’s partner site
               </a>
-            </p>
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
       {device ? (
-        <>
-          <dialog id="player" aria-labelledby="film-title" data-lenis-prevent>
-            <div class="film-heading">
-              <h2 id="film-title"></h2>
-              <form method="dialog">
-                <button autofocus>Close ×</button>
-              </form>
-            </div>
-            <div class="screen"></div>
-            <div class="film-links">
-              <a href={link.videos}>Open original</a>
-              <button type="button">Next video</button>
-            </div>
-          </dialog>
-          <Products />
-        </>
+        <Products />
       ) : (
         <section class="feature">
           <div>

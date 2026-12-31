@@ -1,0 +1,107 @@
+---
+import { partners } from "./links";
+interface Props {
+  team?: boolean;
+}
+const { team = false } = Astro.props;
+const source = team ? partners.affiliate : partners.frequency;
+const films = team
+  ? [
+      {
+        id: "0d8d503b-5361-4c4e-bc39-b5eb40a6192c",
+        poster: "thumbnail",
+        title: "The affiliate role",
+        description: "What would I do as an OlyLife affiliate?",
+      },
+      {
+        id: "8cb808fc-0989-4d45-adbc-4a564da69528",
+        poster: "thumbnail_5bdaedc1",
+        title: "Building a team",
+        description: "How does the Power of Two approach work?",
+      },
+      {
+        id: "ee9e0c52-a879-49b6-a4fe-3b17402f6cc9",
+        poster: "thumbnail_52860bf7",
+        title: "The compensation plan",
+        description:
+          "What counts toward commissions, and what are the requirements?",
+      },
+    ]
+  : [
+      {
+        id: "533222d8-c65a-4974-9f6a-5364c49c22cd",
+        poster: "thumbnail_50693813",
+        title: "Meet the community",
+        description: "Meet the people behind The Frequency Awakening.",
+      },
+      {
+        id: "a72d08fe-b656-4541-b106-3c8c7950639f",
+        poster: "thumbnail_198030f1",
+        title: "See the technology",
+        description: "See how the OlyLife devices work.",
+      },
+      {
+        id: "59f594bf-71ab-4f57-9dfe-032d4936045f",
+        poster: "thumbnail_bf8145eb",
+        title: "Explore PEMF",
+        description: "Trace the history of pulsed electromagnetic fields.",
+      },
+    ];
+---
+
+<div class="directory-list" id="videos">
+  {team && <div class="kicker">OlyLife affiliate videos</div>}
+  {films.map((film, i) => (
+    <a
+      href={source + "#video-0" + (i + 1)}
+      data-video={film.id}
+      aria-haspopup="dialog"
+    >
+      <span>0{i + 1}</span>
+      <div>
+        <strong>{film.title}</strong>
+        <p>{film.description}</p>
+      </div>
+      <div class="film-preview" aria-hidden="true">
+        <img
+          src={
+            "https://vz-291a2806-eae.b-cdn.net/" +
+            film.id +
+            "/" +
+            film.poster +
+            ".jpg"
+          }
+          alt=""
+          width="320"
+          height="180"
+          referrerpolicy="strict-origin"
+        />
+        <svg class="play-mark" viewBox="0 0 32 32">
+          <path fill="currentColor" d="M12 8l12 8-12 8z" />
+        </svg>
+      </div>
+    </a>
+  ))}
+  <p class="caption">
+    Press play to load the video from MediaDelivery.{" "}
+    <a class="originals" href={source + "#videos"}>
+      Watch on Jill’s partner site
+    </a>
+  </p>
+</div>
+<dialog id="player" aria-labelledby="film-title" data-lenis-prevent>
+  <div class="film-heading">
+    <h2 id="film-title"></h2>
+    <form method="dialog">
+      <button autofocus>Close ×</button>
+    </form>
+  </div>
+  <div class="screen"></div>
+  <div class="film-links">
+    <a href={source}>Open original</a>
+    <button type="button">Next video</button>
+    <a class="film-end" href={team ? partners.book : "#products"} hidden>
+      {team ? "Book a call" : "View products"}
+    </a>
+  </div>
+</dialog>

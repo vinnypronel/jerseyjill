@@ -20,6 +20,8 @@ document.addEventListener("click", (event) => {
   );
   const screen = dialog.querySelector(".screen")!;
   const next = dialog.querySelector<HTMLButtonElement>(".film-links button")!;
+  const end = dialog.querySelector<HTMLAnchorElement>(".film-end")!;
+  end.onclick = () => dialog.close();
   function play(index: number) {
     const item = list[index];
     const frame = document.createElement("iframe");
@@ -30,20 +32,14 @@ document.addEventListener("click", (event) => {
       "?autoplay=true&responsive=true";
     frame.allow = "autoplay; fullscreen; picture-in-picture";
     dialog!.querySelector("h2")!.textContent =
-      index + 1 + " / 3 · " + frame.title;
+      index + 1 + " / " + list.length + " · " + frame.title;
     dialog!.querySelector("a")!.href = item.href;
-    next.textContent =
-      index === list.length - 1 ? "View products" : "Next video";
-    next.onclick = () => {
-      if (index + 1 < list.length) play(index + 1);
-      else {
-        dialog!.close();
-        document
-          .querySelector<HTMLAnchorElement>('a[href="#products"]')
-          ?.click();
-      }
-    };
+    const last = index === list.length - 1;
+    next.hidden = last;
+    end.hidden = !last;
+    next.onclick = () => play(index + 1);
     screen.replaceChildren(frame);
+    if (last && dialog!.open) end.focus();
   }
   dialog.onclose = () => screen.replaceChildren();
   play(list.indexOf(link));

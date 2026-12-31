@@ -3,14 +3,7 @@ import Shell from "../layouts/Shell.astro";
 import Shore from "../Shore.astro";
 import Arrow from "../Arrow.astro";
 import { partners } from "../links";
-const topics = [
-  ["The affiliate role", "What would I do as an OlyLife affiliate?"],
-  ["Building a team", "How does the Power of Two approach work?"],
-  [
-    "The compensation plan",
-    "What counts toward commissions, and what are the requirements?",
-  ],
-];
+import VideoSeries from "../VideoSeries.astro";
 ---
 
 <Shell title="Join My Team">
@@ -36,20 +29,7 @@ const topics = [
         and aren’t guaranteed.
       </p>
     </div>
-    <div class="directory-list">
-      <div class="kicker">OlyLife affiliate videos</div>
-      {topics.map(([title, question], i) => (
-        <a href={partners.affiliate + "#video-0" + (i + 1)}>
-          <span>0{i + 1}</span>
-          <div>
-            <strong>{title}</strong>
-            <p>{question}</p>
-          </div>
-          <Arrow />
-        </a>
-      ))}
-      <p class="caption">These videos open on The Frequency Awakening.</p>
-    </div>
+    <VideoSeries team />
   </section>
   <section class="join">
     <div>
